@@ -1,0 +1,24 @@
+﻿@model RedisBookShop2.Models.Book
+
+@{
+    ViewData["Title"] = "Деталі книги";
+}
+
+<h1>Деталі книги</h1>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Title</h5>
+        <p><strong>Автор:</strong> @Model.Author</p>
+        <p><strong>Жанр:</strong> @Model.Genre</p>
+        <p><strong>Рік видання:</strong> @Model.Year</p>
+        <p><strong>Ціна:</strong> @Model.Price.ToString("C")</p>
+        <p><strong>В наявності:</strong> @(Model.InStock ? "Так" : "Ні")</p>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Редагувати</a>
+    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Видалити</a>
+    <a asp-action="Index" class="btn btn-secondary">Назад до списку</a>
+</div>
